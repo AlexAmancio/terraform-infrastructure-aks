@@ -37,3 +37,12 @@ Edit `terraform.tfvars` for your environment before planning. Run `terraform app
 ## Cleaning up
 
 Run `terraform destroy` to remove the resource group and every resource inside it when you no longer need them.
+
+#adding new information to improve this pr
+## Variables
+
+Every variable has a default or an example in `terraform.tfvars.example`. Copy that file to `terraform.tfvars` and adjust the resource group name, region, and tags before running `terraform plan`.
+
+## Next steps
+
+The resource group is the foundation for the AKS cluster, node pools, and networking that will be added in later changes.
