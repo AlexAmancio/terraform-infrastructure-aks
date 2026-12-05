@@ -33,3 +33,7 @@ Edit `terraform.tfvars` for your environment before planning. Run `terraform app
 - Terraform 1.6 or later
 - Azure CLI 2.50 or later
 - An Azure subscription where you can create resource groups
+
+## Cleaning up
+
+Run `terraform destroy` to remove the resource group and every resource inside it when you no longer need them.
