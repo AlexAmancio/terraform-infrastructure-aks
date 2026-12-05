@@ -27,7 +27,7 @@ terraform plan
 ```
 
 Edit `terraform.tfvars` for your environment before planning. Run `terraform apply` when you are ready to create the resource group.
-
+#adding new information to improve this pr
 ## Variables
 
 Every variable has a default or an example in `terraform.tfvars.example`. Copy that file to `terraform.tfvars` and adjust the resource group name, region, and tags before running `terraform plan`.
