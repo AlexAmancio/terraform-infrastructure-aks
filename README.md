@@ -31,3 +31,7 @@ Edit `terraform.tfvars` for your environment before planning. Run `terraform app
 ## Variables
 
 Every variable has a default or an example in `terraform.tfvars.example`. Copy that file to `terraform.tfvars` and adjust the resource group name, region, and tags before running `terraform plan`.
+
+## Next steps
+
+The resource group is the foundation for the AKS cluster, node pools, and networking that will be added in later changes.
