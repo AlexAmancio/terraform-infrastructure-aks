@@ -27,3 +27,9 @@ terraform plan
 ```
 
 Edit `terraform.tfvars` for your environment before planning. Run `terraform apply` when you are ready to create the resource group.
+
+## Prerequisites
+
+- Terraform 1.6 or later
+- Azure CLI 2.50 or later
+- An Azure subscription where you can create resource groups
