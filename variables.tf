@@ -50,3 +50,9 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "acr_sku" {
+  description = "SKU of the container registry."
+  type        = string
+  default     = "Basic"
+}
