@@ -17,3 +17,7 @@ system_node_vm_size = "Standard_D4s_v5"
 system_node_count = { min = 3, max = 5 }
 
 sku_tier = "Standard"
+
+user_node_vm_size = "Standard_D4s_v5"
+
+user_node_count = { min = 3, max = 10 }
