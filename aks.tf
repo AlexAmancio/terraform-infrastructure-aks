@@ -1,0 +1,45 @@
+resource "azurerm_kubernetes_cluster" "aks" {
+  name                = "aks-${local.name_prefix}"
+  location            = azurerm_resource_group.aks.location
+  resource_group_name = azurerm_resource_group.aks.name
+  dns_prefix          = local.name_prefix
+  kubernetes_version  = var.kubernetes_version
+  sku_tier            = var.sku_tier
+
+  default_node_pool {
+    name                         = "system"
+    vm_size                      = var.system_node_vm_size
+    vnet_subnet_id               = azurerm_subnet.nodes.id
+    zones                        = var.availability_zones
+    auto_scaling_enabled         = true
+    min_count                    = var.system_node_count.min
+    max_count                    = var.system_node_count.max
+    only_critical_addons_enabled = false
+    temporary_name_for_rotation  = "systemtmp"
+
+    upgrade_settings {
+      max_surge = "33%"
+    }
+  }
+
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.aks.id]
+  }
+
+  network_profile {
+    network_plugin      = "azure"
+    network_plugin_mode = "overlay"
+    network_data_plane  = "cilium"
+    network_policy      = "cilium"
+    outbound_type       = "userAssignedNATGateway"
+  }
+
+  tags = local.tags
+
+  depends_on = [
+    azurerm_role_assignment.aks_network,
+    azurerm_subnet_nat_gateway_association.nodes,
+    azurerm_nat_gateway_public_ip_association.aks,
+  ]
+}

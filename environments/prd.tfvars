@@ -11,3 +11,9 @@ endpoints_subnet_prefix = "10.30.4.0/24"
 log_retention_days = 90
 
 acr_sku = "Premium"
+
+system_node_vm_size = "Standard_D4s_v5"
+
+system_node_count = { min = 3, max = 5 }
+
+sku_tier = "Standard"

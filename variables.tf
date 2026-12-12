@@ -56,3 +56,32 @@ variable "acr_sku" {
   type        = string
   default     = "Basic"
 }
+
+variable "kubernetes_version" {
+  description = "Kubernetes version. null uses the AKS default."
+  type        = string
+  default     = null
+}
+
+variable "system_node_vm_size" {
+  description = "VM size of the system node pool."
+  type        = string
+  default     = "Standard_D2s_v5"
+}
+
+variable "system_node_count" {
+  description = "Autoscaling limits of the system pool."
+  type        = object({ min = number, max = number })
+}
+
+variable "availability_zones" {
+  description = "Zones used by the node pools."
+  type        = list(string)
+  default     = ["1", "2", "3"]
+}
+
+variable "sku_tier" {
+  description = "AKS pricing tier."
+  type        = string
+  default     = "Free"
+}

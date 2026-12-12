@@ -11,3 +11,9 @@ endpoints_subnet_prefix = "10.10.4.0/24"
 log_retention_days = 30
 
 acr_sku = "Basic"
+
+system_node_vm_size = "Standard_D2s_v5"
+
+system_node_count = { min = 1, max = 2 }
+
+sku_tier = "Free"
