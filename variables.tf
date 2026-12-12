@@ -13,3 +13,19 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "environment" {
+  description = "Deployment environment."
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "stg", "prd"], var.environment)
+    error_message = "environment must be dev, stg or prd."
+  }
+}
+
+variable "project" {
+  description = "Short project name used in resource names."
+  type        = string
+  default     = "aksdemo"
+}
