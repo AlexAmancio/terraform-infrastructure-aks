@@ -17,3 +17,7 @@ system_node_vm_size = "Standard_D2s_v5"
 system_node_count = { min = 1, max = 2 }
 
 sku_tier = "Free"
+
+user_node_vm_size = "Standard_D2s_v5"
+
+user_node_count = { min = 1, max = 2 }

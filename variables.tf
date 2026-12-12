@@ -85,3 +85,14 @@ variable "sku_tier" {
   type        = string
   default     = "Free"
 }
+
+variable "user_node_vm_size" {
+  description = "VM size of the user node pool."
+  type        = string
+  default     = "Standard_D2s_v5"
+}
+
+variable "user_node_count" {
+  description = "Autoscaling limits of the user pool."
+  type        = object({ min = number, max = number })
+}
