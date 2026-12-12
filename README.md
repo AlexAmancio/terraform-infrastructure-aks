@@ -9,40 +9,29 @@ Infrastructure as Code project for deploying Azure Kubernetes Service (AKS) usin
 - Kubernetes
 - GitHub Actions
 
-## Azure resource group
+## Architecture
 
-The Terraform configuration creates a resource group for future AKS resources. The resource group name, Azure region, and tags are configurable.
+- VNet with separate subnets for nodes and private endpoints, NSG and NAT gateway
+- AKS with Azure CNI Overlay, Cilium, system and user node pools with autoscaling
+- Microsoft Entra ID, Azure RBAC and workload identity
+- Azure Container Registry, Key Vault with CSI secrets provider
+- Log Analytics, Container Insights and Azure Policy
 
-Install Terraform 1.6 or later and the Azure CLI. Sign in with an account that can create resource groups in the target subscription, then set up your local variables:
+## Environments
 
-```powershell
-az login
-az account set --subscription "<subscription-id>"
-$env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
-Copy-Item terraform.tfvars.example terraform.tfvars
+| Environment | VNet | AKS tier | ACR |
+|---|---|---|---|
+| dev | 10.10.0.0/16 | Free | Basic |
+| stg | 10.20.0.0/16 | Standard | Standard |
+| prd | 10.30.0.0/16 | Standard | Premium |
 
-terraform init
-terraform validate
-terraform plan
-```
+## Deploy
 
-Edit `terraform.tfvars` for your environment before planning. Run `terraform apply` when you are ready to create the resource group.
-
-## Prerequisites
-
-- Terraform 1.6 or later
-- Azure CLI 2.50 or later
-- An Azure subscription where you can create resource groups
+1. Create the storage account for the state and set its name in `environments/<env>.backend.hcl`.
+2. `az login` and `export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)`.
+3. Set `admin_group_object_ids` in `environments/<env>.tfvars`.
+4. `./scripts/plan.sh dev` and then `terraform apply dev.tfplan`.
 
 ## Cleaning up
 
-Run `terraform destroy` to remove the resource group and every resource inside it when you no longer need them.
-
-#adding new information to improve this pr
-## Variables
-
-Every variable has a default or an example in `terraform.tfvars.example`. Copy that file to `terraform.tfvars` and adjust the resource group name, region, and tags before running `terraform plan`.
-
-## Next steps
-
-The resource group is the foundation for the AKS cluster, node pools, and networking that will be added in later changes.
+`terraform destroy -var-file="environments/<env>.tfvars"` removes the environment.
