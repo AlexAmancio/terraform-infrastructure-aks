@@ -96,3 +96,9 @@ variable "user_node_count" {
   description = "Autoscaling limits of the user pool."
   type        = object({ min = number, max = number })
 }
+
+variable "admin_group_object_ids" {
+  description = "Object IDs of the Entra groups with cluster admin access."
+  type        = list(string)
+  default     = []
+}
