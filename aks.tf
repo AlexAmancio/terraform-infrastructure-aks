@@ -67,6 +67,8 @@ resource "azurerm_kubernetes_cluster" "aks" {
     utc_offset  = "-05:00"
   }
 
+  azure_policy_enabled = true
+
   tags = local.tags
 
   depends_on = [
