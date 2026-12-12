@@ -29,3 +29,8 @@ variable "project" {
   type        = string
   default     = "aksdemo"
 }
+
+variable "vnet_address_space" {
+  description = "Address space of the virtual network."
+  type        = list(string)
+}
