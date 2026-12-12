@@ -43,6 +43,9 @@ resource "azurerm_kubernetes_cluster" "aks" {
     admin_group_object_ids = var.admin_group_object_ids
   }
 
+  oidc_issuer_enabled       = true
+  workload_identity_enabled = true
+
   tags = local.tags
 
   depends_on = [
