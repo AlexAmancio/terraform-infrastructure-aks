@@ -3,3 +3,5 @@ resource "azurerm_resource_group" "aks" {
   location = var.location
   tags     = local.tags
 }
+
+data "azurerm_client_config" "current" {}
