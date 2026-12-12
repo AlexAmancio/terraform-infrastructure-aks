@@ -34,3 +34,13 @@ variable "vnet_address_space" {
   description = "Address space of the virtual network."
   type        = list(string)
 }
+
+variable "aks_subnet_prefix" {
+  description = "CIDR of the AKS node subnet."
+  type        = string
+}
+
+variable "endpoints_subnet_prefix" {
+  description = "CIDR of the private endpoints subnet."
+  type        = string
+}
