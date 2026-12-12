@@ -9,3 +9,5 @@ aks_subnet_prefix = "10.20.0.0/22"
 endpoints_subnet_prefix = "10.20.4.0/24"
 
 log_retention_days = 60
+
+acr_sku = "Standard"
